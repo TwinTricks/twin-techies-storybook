@@ -2,7 +2,7 @@
 
 Interactive Storybook playgrounds for the npm libraries published under [`@twin.techies`](https://www.npmjs.com/~twintechies).
 
-Live demo: _coming soon (deploy to Chromatic — see below)_
+**🚀 [Live demo →](https://6a132a7cd42582454e1f297c-tfbgytflvw.chromatic.com/)**
 
 ## What's inside
 
@@ -38,21 +38,47 @@ bun run build-storybook
 
 Outputs to `storybook-static/` — a fully static site you can host anywhere.
 
-## Deploy to Chromatic (recommended — free)
+## Deploy to Chromatic
 
-Chromatic is built by the Storybook team and is the easiest way to host a public Storybook.
+Already deployed — see live URL at the top. To push a new build after changes:
 
-1. Visit https://www.chromatic.com and sign up with your GitHub account
-2. Connect your GitHub repo (`TwinTricks/twin-techies-storybook`)
-3. Chromatic gives you a project token
-4. Run:
-
-```bash
-bun add -d chromatic
-bunx chromatic --project-token=<your-token>
+```powershell
+# Windows PowerShell
+$env:CHROMATIC_PROJECT_TOKEN = "chpt_xxxxxxxxxxxxxxx"
+bun run chromatic
 ```
 
-Chromatic builds and deploys your Storybook to a public URL like `random-name.chromatic.com`. Every push to `master` auto-rebuilds.
+```bash
+# macOS / Linux
+CHROMATIC_PROJECT_TOKEN=chpt_xxxxxxxxxxxxxxx bun run chromatic
+```
+
+Get the token from https://www.chromatic.com → your project → Manage → Project Token.
+
+> **Security note:** never commit the project token to git. It's stored as an env var.
+
+## CI auto-deploy
+
+Set up a GitHub Action to auto-publish on every push to `master`:
+
+1. In your GitHub repo: **Settings → Secrets → Actions** → add `CHROMATIC_PROJECT_TOKEN`
+2. Create `.github/workflows/chromatic.yml`:
+
+```yaml
+name: Chromatic
+on: push
+jobs:
+  chromatic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: oven-sh/setup-bun@v1
+      - run: bun install
+      - uses: chromaui/action@latest
+        with:
+          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+```
 
 ## Alternative: Deploy to Vercel
 
