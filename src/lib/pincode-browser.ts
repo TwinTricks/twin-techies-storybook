@@ -12,7 +12,7 @@
  * server-side environments — this is just for the browser preview.
  */
 
-import pincodesData from '@twin.techies/india-pincode/data/pincodes.json';
+import pincodesData from './pincodes.json';
 export { isValidPincode, normalizePincode, PincodeError } from '@twin.techies/india-pincode';
 export type { PincodeResult, PostOffice } from '@twin.techies/india-pincode';
 
